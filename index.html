@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uni PrintLab UCA1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+html{scroll-behavior:smooth}
+a{text-decoration:none}
+h1,h2{text-wrap:balance}
+p{text-wrap:pretty}
+.display{font-family:'Plus Jakarta Sans',Arial,sans-serif;font-weight:800;letter-spacing:-0.03em}
+.h2{margin:0;font-size:clamp(28px,4.5vw,40px);line-height:1.1}
+.btn{
+  display:inline-block;
+  font-weight:600;
+  font-size:17px;
+  padding:15px 28px;
+  border-radius:999px;
+  text-align:center;
+  color:#fff;
+  background:var(--green);
+  transition:background .2s,transform .2s;
+  &:hover{
+    background:color-mix(in oklab,var(--green),black 14%);
+    transform:translateY(-1px);
+  }
+}
+.btn.ink{background:var(--ink)}
+.btn.ink:hover{background:color-mix(in oklab,var(--ink),white 14%)}
+button{cursor:pointer;font-family:inherit;transition:transform .15s}
+button:active{transform:scale(.94)}
+:is(button,input,a):focus-visible{outline:3px solid #2563EB;outline-offset:3px}
+.calc{container-type:inline-size}
+.pick{display:block;width:100%;margin:12px 0 10px;padding:13px 16px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-size:16px;font-weight:600}
+button.btn{border:0}
+button.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.cartpill{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;font-weight:600;font-size:16px;padding:14px 20px;border-radius:999px;box-shadow:0 8px 24px rgb(11 27 58 / 0.28)}
+.pick:hover{background:color-mix(in oklab,var(--ink),white 14%)}
+.svc{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid #F0EEE6;font-size:16px}
+.svc:last-child{border-bottom:0}
+.ph{display:flex;align-items:center;justify-content:center;height:128px;background:#F5F3EC;border-radius:14px;margin-bottom:16px}
+.th{flex:none;width:48px;height:48px;display:flex}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:8px;background:var(--green);color:#fff;font-weight:600;font-size:16px;padding:14px 20px;border-radius:999px;box-shadow:0 8px 24px rgb(11 27 58 / 0.28)}
+.svc b{font-family:'Plus Jakarta Sans',Arial,sans-serif;font-weight:700;white-space:nowrap}
+.total{display:flex;flex-direction:column;gap:16px}
+@container (min-width:560px){
+  .total{flex-direction:row;align-items:center;justify-content:space-between}
+  .total .btn{flex:none}
+}
+@media (max-width:720px){
+  .art{display:none !important}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn,button{transition:none}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="--ink:#0B1B3A;--amber:#FFC62E;--green:#0F7B3F;--muted:#55607A;--line:#E6E3DA;font-family:'Inter',Arial,sans-serif;font-size:18px;color:var(--ink);background:#FAF9F5;line-height:1.6">
+
+<header>
+<div style="max-width:1120px;margin:0 auto;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+<div style="display:flex;align-items:center;gap:12px">
+<svg aria-hidden="true" width="44" height="44" viewBox="0 0 48 48" style="flex:none"><rect width="48" height="48" rx="13" fill="#0B1B3A"></rect><path d="M14 9h14l7 7v22H14z" fill="#FFFFFF"></path><path d="M28 9l7 7h-7z" fill="#FFC62E"></path><rect x="18" y="21" width="13" height="2.5" rx="1.25" fill="#0B1B3A"></rect><rect x="18" y="27" width="9" height="2.5" rx="1.25" fill="#0B1B3A" opacity="0.4"></rect><circle cx="35" cy="37" r="5" fill="#FFC62E" stroke="#0B1B3A" stroke-width="2.5"></circle></svg>
+<div style="line-height:1">
+<div class="display" style="font-size:22px;letter-spacing:-0.02em"><span style="font-weight:600">Uni</span> PrintLab</div>
+<div style="font-family:'Plus Jakarta Sans',Arial,sans-serif;font-weight:600;font-size:11px;letter-spacing:0.32em;text-transform:uppercase;color:var(--muted);margin-top:5px">UCA1</div>
+</div>
+</div>
+</div>
+</header>
+
+<section>
+<div style="max-width:1120px;margin:0 auto;padding:clamp(48px,9vw,112px) 24px clamp(56px,9vw,120px);display:flex;flex-wrap:wrap;align-items:center;gap:56px">
+<div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:28px;align-items:flex-start">
+<div style="font-weight:600;font-size:13px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted)">Photostat dan printing · UCA1</div>
+<h1 class="display" style="margin:0;font-size:clamp(40px,8vw,72px);line-height:1.03;letter-spacing:-0.035em">Print mudah.<br>Harga jelas.</h1>
+<p style="margin:0;font-size:clamp(18px,2.4vw,21px);max-width:460px;color:var(--muted)">Perlu cetak assignment last minit, sijil, gambar atau dokumen? Kami bantu pelajar di sekitar UCA1, UA1, UA2 dan UMS. Buka sehingga 12 tengah malam.</p>
+</div>
+<div class="art" aria-hidden="true" style="flex:1 1 280px;min-width:0;position:relative;height:340px">
+<div style="position:absolute;left:14%;top:8%;width:58%;height:78%;background:#EDEADF;border-radius:18px;transform:rotate(-8deg)"></div>
+<div style="position:absolute;left:22%;top:6%;width:58%;height:78%;background:#FFFFFF;border:1px solid var(--line);border-radius:18px;transform:rotate(4deg);box-shadow:0 16px 40px rgb(11 27 58 / 0.08)"></div>
+<div style="position:absolute;left:30%;top:20%;width:34%;height:8px;background:var(--ink);border-radius:4px;transform:rotate(4deg)"></div>
+<div style="position:absolute;left:30%;top:29%;width:24%;height:8px;background:#D6D3C8;border-radius:4px;transform:rotate(4deg)"></div>
+<div style="position:absolute;left:30%;top:37%;width:30%;height:8px;background:#D6D3C8;border-radius:4px;transform:rotate(4deg)"></div>
+<div style="position:absolute;right:6%;bottom:8%;width:84px;height:84px;background:var(--amber);border-radius:50%"></div>
+</div>
+</div>
+</section>
+
+<section id="servis">
+<div style="max-width:1120px;margin:0 auto;padding:0 24px clamp(64px,10vw,120px);display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<h2 class="display h2">Servis kami</h2>
+<p style="margin:0;color:var(--muted);font-size:16px">Tekan “Kira harga” pada servis yang anda mahu, kemudian tambah ke cart. Untuk saiz custom, sila chat.</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;align-items:start">
+
+<div style="background:#FFFFFF;border:1px solid var(--line);border-radius:20px;padding:24px 24px 14px">
+<div class="ph"><svg width="160" height="104" viewBox="0 0 160 104" aria-hidden="true"><rect x="62" y="14" width="64" height="80" rx="5" fill="#EDEADF" stroke="#C9CDD6"></rect><rect x="38" y="10" width="64" height="80" rx="5" fill="#fff" stroke="#C9CDD6"></rect><rect x="48" y="24" width="30" height="6" rx="3" fill="#0B1B3A"></rect><rect x="48" y="38" width="44" height="3" rx="1.5" fill="#B7BCC8"></rect><rect x="48" y="46" width="44" height="3" rx="1.5" fill="#B7BCC8"></rect><rect x="48" y="54" width="32" height="3" rx="1.5" fill="#B7BCC8"></rect><circle cx="118" cy="78" r="12" fill="#FFC62E"></circle></svg></div>
+<h3 class="display" style="margin:0;font-size:20px">Dokumen</h3>
+<div style="color:var(--muted);font-size:14px;margin-bottom:8px">Assignment, nota, fail PDF atau Word</div>
+<div class="svc" style="align-items:center"><span>Hitam putih</span><b style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><span style="font-size:12px;font-weight:700;line-height:1.4;color:#0B1B3A;background:#FFC62E;padding:2px 10px;border-radius:999px">Promosi</span><span><s style="font-size:15px;font-weight:400;color:#6B7590;margin-right:8px">50sen</s>20sen/helai</span></b></div>
+<div class="svc" style="align-items:center"><span>Berwarna</span><b style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><span style="font-size:12px;font-weight:700;line-height:1.4;color:#0B1B3A;background:#FFC62E;padding:2px 10px;border-radius:999px">Promosi</span><span><s style="font-size:15px;font-weight:400;color:#6B7590;margin-right:8px">80sen</s>50sen/helai</span></b></div>
+<button type="button" class="pick" onClick="{{ doc.toggle }}">{{ doc.btnText }}</button>
+<sc-if value="{{ doc.open }}" hint-placeholder-val="{{ false }}">
+<div class="calc" style="border-top:1px solid var(--line);margin-top:4px">
+<sc-for list="{{ doc.rows }}" as="row" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid #F0EEE6">
+<div style="min-width:120px;display:flex;align-items:center;gap:12px">
+<sc-if value="{{ row.hasIcon }}" hint-placeholder-val="{{ false }}"><div class="th"><sc-if value="{{ row.isBw }}" hint-placeholder-val="{{ false }}"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="4" width="28" height="40" rx="3" fill="#fff" stroke="#B7BCC8" stroke-width="1.5"></rect><rect x="15" y="11" width="14" height="3" rx="1.5" fill="#0B1B3A"></rect><rect x="15" y="18" width="18" height="2" rx="1" fill="#6B7590"></rect><rect x="15" y="23" width="18" height="2" rx="1" fill="#6B7590"></rect><rect x="15" y="28" width="12" height="2" rx="1" fill="#6B7590"></rect></svg></sc-if><sc-if value="{{ row.isCol }}" hint-placeholder-val="{{ false }}"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="4" width="28" height="40" rx="3" fill="#fff" stroke="#B7BCC8" stroke-width="1.5"></rect><rect x="15" y="10" width="14" height="3" rx="1.5" fill="#F2A900"></rect><rect x="15" y="17" width="18" height="13" rx="2" fill="#7FB3E6"></rect><circle cx="20" cy="22" r="2" fill="#FFC62E"></circle><path d="M15 30L21 25L25 28L29 24L33 30Z" fill="#3E9B6E"></path><rect x="15" y="34" width="12" height="2" rx="1" fill="#E5887A"></rect></svg></sc-if><sc-if value="{{ row.isCopies }}" hint-placeholder-val="{{ false }}"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect x="15" y="4" width="26" height="34" rx="3" fill="#EDEADF" stroke="#B7BCC8" stroke-width="1.5"></rect><rect x="7" y="10" width="26" height="34" rx="3" fill="#fff" stroke="#B7BCC8" stroke-width="1.5"></rect><rect x="12" y="17" width="12" height="3" rx="1.5" fill="#0B1B3A"></rect><rect x="12" y="24" width="16" height="2" rx="1" fill="#6B7590"></rect><rect x="12" y="29" width="16" height="2" rx="1" fill="#6B7590"></rect></svg></sc-if></div></sc-if>
+<div>
+<label for="{{ row.id }}" style="display:block;font-weight:600;font-size:17px;line-height:1.3">{{ row.label }}</label>
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><sc-if value="{{ row.hasWas }}" hint-placeholder-val="{{ true }}"><s style="font-size:15px;color:#6B7590">{{ row.was }}</s></sc-if><span class="display" style="font-size:15px;color:var(--ink);letter-spacing:0;font-weight:700">{{ row.sub }}</span><sc-if value="{{ row.hasWas }}" hint-placeholder-val="{{ true }}"><span style="background:var(--amber);color:var(--ink);font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px">Promosi</span></sc-if></div>
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:6px">
+<button type="button" aria-label="Kurang" onClick="{{ row.dec }}" style="width:44px;height:44px;border-radius:50%;border:1px solid #D6D3C8;background:#FFFFFF;color:var(--ink);font-size:22px;font-weight:600">−</button>
+<input id="{{ row.id }}" type="text" inputmode="numeric" pattern="[0-9]*" value="{{ row.val }}" onChange="{{ row.change }}" style="width:64px;height:44px;box-sizing:border-box;text-align:center;font-size:17px;font-weight:600;font-family:inherit;color:var(--ink);border:1px solid #D6D3C8;border-radius:12px;background:#FAF9F5">
+<button type="button" aria-label="Tambah" onClick="{{ row.inc }}" style="width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#FFFFFF;font-size:22px;font-weight:600">+</button>
+</div>
+</div>
+</sc-for>
+<fieldset style="border:0;margin:0;padding:14px 0 0;min-width:0">
+<legend style="padding:0 0 4px;font-weight:600;font-size:17px">Finishing</legend>
+<label style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;cursor:pointer;border-bottom:1px solid #F0EEE6">
+<span style="min-width:120px;display:flex;align-items:center;gap:12px"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" style="flex:none"><rect x="10" y="4" width="28" height="40" rx="3" fill="#fff" stroke="#B7BCC8" stroke-width="1.5"></rect><rect x="15" y="18" width="18" height="2" rx="1" fill="#6B7590"></rect><rect x="15" y="23" width="18" height="2" rx="1" fill="#6B7590"></rect><rect x="15" y="28" width="12" height="2" rx="1" fill="#6B7590"></rect><g transform="rotate(-45 17 11)"><rect x="9" y="9" width="16" height="4" rx="1.5" fill="#9AA1B0" stroke="#5B6478"></rect></g></svg><span><span style="display:block;font-weight:600;font-size:16px;line-height:1.3">Staple sudut</span><span class="display" style="font-size:15px;color:var(--green);letter-spacing:0;font-weight:700">Percuma</span></span></span>
+<input type="radio" name="finish" aria-label="Staple sudut" checked="{{ doc.isStaple }}" onChange="{{ doc.pickStaple }}" style="width:28px;height:28px;margin:8px;accent-color:#0B1B3A;cursor:pointer">
+</label>
+<label style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;cursor:pointer">
+<span style="min-width:120px;display:flex;align-items:center;gap:12px"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="4" width="28" height="40" rx="3" fill="#fff" stroke="#B7BCC8" stroke-width="1.5"></rect><rect x="10" y="4" width="9" height="40" rx="2" fill="#1B1B1F"></rect><path d="M13 12h3M13 20h3M13 28h3M13 36h3" stroke="#8A93A8" stroke-width="1.5"></path><rect x="23" y="12" width="10" height="3" rx="1.5" fill="#0B1B3A"></rect><rect x="23" y="19" width="11" height="2" rx="1" fill="#6B7590"></rect><rect x="23" y="24" width="11" height="2" rx="1" fill="#6B7590"></rect></svg><span><span style="display:block;font-weight:600;font-size:16px;line-height:1.3">Pita hitam</span><span class="display" style="font-size:15px;color:var(--ink);letter-spacing:0;font-weight:700">30sen/set</span></span></span>
+<input type="radio" name="finish" aria-label="Pita hitam" checked="{{ doc.isTape }}" onChange="{{ doc.pickTape }}" style="width:28px;height:28px;margin:8px;accent-color:#0B1B3A;cursor:pointer">
+</label>
+</fieldset>
+<div class="total" style="background:var(--ink);color:#FFFFFF;padding:16px 18px;border-radius:14px;margin:12px 0 10px">
+<div aria-live="polite" class="display" style="font-size:32px;line-height:1.1;color:var(--amber)">{{ doc.totalText }}</div>
+<button type="button" class="btn" disabled="{{ doc.empty }}" onClick="{{ doc.add }}" style="padding:12px 20px;font-size:16px">{{ doc.addText }}</button>
+</div>
+</div>
+</sc-if>
+</div>
+
+<div style="background:#FFFFFF;border:1px solid var(--line);border-radius:20px;padding:24px 24px 14px">
+<div class="ph"><svg width="160" height="104" viewBox="0 0 160 104" aria-hidden="true"><rect x="24" y="12" width="112" height="80" rx="4" fill="#fff" stroke="#C9CDD6"></rect><rect x="31" y="19" width="98" height="66" rx="2" fill="none" stroke="#F2A900" stroke-width="1.5"></rect><rect x="54" y="30" width="52" height="5" rx="2.5" fill="#0B1B3A"></rect><rect x="44" y="42" width="72" height="3" rx="1.5" fill="#B7BCC8"></rect><rect x="52" y="50" width="56" height="3" rx="1.5" fill="#B7BCC8"></rect><circle cx="80" cy="70" r="9" fill="#FFC62E"></circle><circle cx="80" cy="70" r="5" fill="none" stroke="#0B1B3A" stroke-width="1.5"></circle></svg></div>
+<h3 class="display" style="margin:0 0 8px;font-size:20px">Sijil</h3>
+<div class="svc"><span>Sijil colour, kertas glossy 135gsm</span><b>RM2.00</b></div>
+<button type="button" class="pick" onClick="{{ sijil.toggle }}">{{ sijil.btnText }}</button>
+<sc-if value="{{ sijil.open }}" hint-placeholder-val="{{ false }}">
+<div class="calc" style="border-top:1px solid var(--line);margin-top:4px">
+<sc-for list="{{ sijil.rows }}" as="row" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid #F0EEE6">
+<div style="min-width:120px;display:flex;align-items:center;gap:12px">
+
+<div>
+<label for="{{ row.id }}" style="display:block;font-weight:600;font-size:17px;line-height:1.3">{{ row.label }}</label>
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><sc-if value="{{ row.hasWas }}" hint-placeholder-val="{{ true }}"><s style="font-size:15px;color:#6B7590">{{ row.was }}</s></sc-if><span class="display" style="font-size:15px;color:var(--ink);letter-spacing:0;font-weight:700">{{ row.sub }}</span><sc-if value="{{ row.hasWas }}" hint-placeholder-val="{{ true }}"><span style="background:var(--amber);color:var(--ink);font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px">Promosi</span></sc-if></div>
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:6px">
+<button type="button" aria-label="Kurang" onClick="{{ row.dec }}" style="width:44px;height:44px;border-radius:50%;border:1px solid #D6D3C8;background:#FFFFFF;color:var(--ink);font-size:22px;font-weight:600">−</button>
+<input id="{{ row.id }}" type="text" inputmode="numeric" pattern="[0-9]*" value="{{ row.val }}" onChange="{{ row.change }}" style="width:64px;height:44px;box-sizing:border-box;text-align:center;font-size:17px;font-weight:600;font-family:inherit;color:var(--ink);border:1px solid #D6D3C8;border-radius:12px;background:#FAF9F5">
+<button type="button" aria-label="Tambah" onClick="{{ row.inc }}" style="width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#FFFFFF;font-size:22px;font-weight:600">+</button>
+</div>
+</div>
+</sc-for>
+
+<div class="total" style="background:var(--ink);color:#FFFFFF;padding:16px 18px;border-radius:14px;margin:12px 0 10px">
+<div aria-live="polite" class="display" style="font-size:32px;line-height:1.1;color:var(--amber)">{{ sijil.totalText }}</div>
+<button type="button" class="btn" disabled="{{ sijil.empty }}" onClick="{{ sijil.add }}" style="padding:12px 20px;font-size:16px">{{ sijil.addText }}</button>
+</div>
+</div>
+</sc-if>
+</div>
+
+<div style="background:#FFFFFF;border:1px solid var(--line);border-radius:20px;padding:24px 24px 14px">
+<div class="ph"><svg width="160" height="104" viewBox="0 0 160 104" aria-hidden="true"><rect x="18" y="12" width="88" height="68" rx="4" fill="#fff" stroke="#C9CDD6"></rect><rect x="24" y="18" width="76" height="50" fill="#CFE3F5"></rect><circle cx="88" cy="31" r="6" fill="#FFC62E"></circle><path d="M24 68L50 40L68 58L80 48L100 68Z" fill="#3E9B6E"></path><rect x="106" y="34" width="40" height="54" rx="3" fill="#fff" stroke="#C9CDD6"></rect><circle cx="126" cy="54" r="7" fill="#9AA1B0"></circle><path d="M112 80Q126 62 140 80Z" fill="#9AA1B0"></path></svg></div>
+<h3 class="display" style="margin:0 0 8px;font-size:20px">Gambar</h3>
+<div class="svc"><span>Saiz A4</span><b>RM5.00</b></div>
+<div class="svc"><span>Saiz 4R</span><b>RM1.50</b></div>
+<div class="svc"><span>Gambar passport (4 keping)</span><b>RM5</b></div>
+<button type="button" class="pick" onClick="{{ gambar.toggle }}">{{ gambar.btnText }}</button>
+<sc-if value="{{ gambar.open }}" hint-placeholder-val="{{ false }}">
+<div class="calc" style="border-top:1px solid var(--line);margin-top:4px">
+<sc-for list="{{ gambar.rows }}" as="row" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid #F0EEE6">
+<div style="min-width:120px;display:flex;align-items:center;gap:12px">
+
+<div>
+<label for="{{ row.id }}" style="display:block;font-weight:600;font-size:17px;line-height:1.3">{{ row.label }}</label>
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><sc-if value="{{ row.hasWas }}" hint-placeholder-val="{{ true }}"><s style="font-size:15px;color:#6B7590">{{ row.was }}</s></sc-if><span class="display" style="font-size:15px;color:var(--ink);letter-spacing:0;font-weight:700">{{ row.sub }}</span><sc-if value="{{ row.hasWas }}" hint-placeholder-val="{{ true }}"><span style="background:var(--amber);color:var(--ink);font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px">Promosi</span></sc-if></div>
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:6px">
+<button type="button" aria-label="Kurang" onClick="{{ row.dec }}" style="width:44px;height:44px;border-radius:50%;border:1px solid #D6D3C8;background:#FFFFFF;color:var(--ink);font-size:22px;font-weight:600">−</button>
+<input id="{{ row.id }}" type="text" inputmode="numeric" pattern="[0-9]*" value="{{ row.val }}" onChange="{{ row.change }}" style="width:64px;height:44px;box-sizing:border-box;text-align:center;font-size:17px;font-weight:600;font-family:inherit;color:var(--ink);border:1px solid #D6D3C8;border-radius:12px;background:#FAF9F5">
+<button type="button" aria-label="Tambah" onClick="{{ row.inc }}" style="width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#FFFFFF;font-size:22px;font-weight:600">+</button>
+</div>
+</div>
+</sc-for>
+
+<div class="total" style="background:var(--ink);color:#FFFFFF;padding:16px 18px;border-radius:14px;margin:12px 0 10px">
+<div aria-live="polite" class="display" style="font-size:32px;line-height:1.1;color:var(--amber)">{{ gambar.totalText }}</div>
+<button type="button" class="btn" disabled="{{ gambar.empty }}" onClick="{{ gambar.add }}" style="padding:12px 20px;font-size:16px">{{ gambar.addText }}</button>
+</div>
+</div>
+</sc-if>
+</div>
+
+<div style="background:#FFFFFF;border:1px solid var(--line);border-radius:20px;padding:24px 24px 20px">
+<div class="ph"><svg width="160" height="104" viewBox="0 0 160 104" aria-hidden="true"><rect x="12" y="26" width="136" height="52" rx="3" fill="#0B1B3A"></rect><rect x="28" y="40" width="64" height="7" rx="3.5" fill="#FFC62E"></rect><rect x="28" y="53" width="88" height="4" rx="2" fill="#C9D0E0"></rect><rect x="28" y="62" width="56" height="4" rx="2" fill="#C9D0E0"></rect><circle cx="19" cy="33" r="2.5" fill="#C9CDD6"></circle><circle cx="141" cy="33" r="2.5" fill="#C9CDD6"></circle><circle cx="19" cy="71" r="2.5" fill="#C9CDD6"></circle><circle cx="141" cy="71" r="2.5" fill="#C9CDD6"></circle></svg></div>
+<h3 class="display" style="margin:0;font-size:20px">Banner</h3>
+<div style="color:var(--muted);font-size:14px;margin-bottom:8px">Material tarpaulin</div>
+<div class="svc"><span>3x6 ft</span><b>RM41</b></div>
+<div class="svc"><span>4x6 ft</span><b>RM55</b></div>
+<div class="svc"><span>4x8 ft</span><b>RM73</b></div>
+<div class="svc"><span>5x10 ft</span><b>RM115</b></div>
+<div style="color:var(--muted);font-size:14px;margin-top:12px">Untuk saiz custom, sila chat. Order lebih awal: selewatnya 1 hari awal, sebelum jam 11 pagi.</div>
+<button type="button" class="pick" onClick="{{ banner.toggle }}">{{ banner.btnText }}</button>
+<sc-if value="{{ banner.open }}" hint-placeholder-val="{{ false }}">
+<div class="calc" style="border-top:1px solid var(--line);margin-top:4px">
+<sc-for list="{{ banner.rows }}" as="row" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid #F0EEE6">
+<div style="min-width:120px;display:flex;align-items:center;gap:12px">
+
+<div>
+<label for="{{ row.id }}" style="display:block;font-weight:600;font-size:17px;line-height:1.3">{{ row.label }}</label>
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><sc-if value="{{ row.hasWas }}" hint-placeholder-val="{{ true }}"><s style="font-size:15px;color:#6B7590">{{ row.was }}</s></sc-if><span class="display" style="font-size:15px;color:var(--ink);letter-spacing:0;font-weight:700">{{ row.sub }}</span><sc-if value="{{ row.hasWas }}" hint-placeholder-val="{{ true }}"><span style="background:var(--amber);color:var(--ink);font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px">Promosi</span></sc-if></div>
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:6px">
+<button type="button" aria-label="Kurang" onClick="{{ row.dec }}" style="width:44px;height:44px;border-radius:50%;border:1px solid #D6D3C8;background:#FFFFFF;color:var(--ink);font-size:22px;font-weight:600">−</button>
+<input id="{{ row.id }}" type="text" inputmode="numeric" pattern="[0-9]*" value="{{ row.val }}" onChange="{{ row.change }}" style="width:64px;height:44px;box-sizing:border-box;text-align:center;font-size:17px;font-weight:600;font-family:inherit;color:var(--ink);border:1px solid #D6D3C8;border-radius:12px;background:#FAF9F5">
+<button type="button" aria-label="Tambah" onClick="{{ row.inc }}" style="width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#FFFFFF;font-size:22px;font-weight:600">+</button>
+</div>
+</div>
+</sc-for>
+
+<div class="total" style="background:var(--ink);color:#FFFFFF;padding:16px 18px;border-radius:14px;margin:12px 0 10px">
+<div aria-live="polite" class="display" style="font-size:32px;line-height:1.1;color:var(--amber)">{{ banner.totalText }}</div>
+<button type="button" class="btn" disabled="{{ banner.empty }}" onClick="{{ banner.add }}" style="padding:12px 20px;font-size:16px">{{ banner.addText }}</button>
+</div>
+</div>
+</sc-if>
+</div>
+
+<div style="background:#FFFFFF;border:1px solid var(--line);border-radius:20px;padding:24px 24px 14px">
+<div class="ph"><svg width="160" height="104" viewBox="0 0 160 104" aria-hidden="true"><rect x="46" y="90" width="68" height="6" rx="3" fill="#B7BCC8"></rect><rect x="51" y="4" width="58" height="5" rx="2.5" fill="#9AA1B0"></rect><rect x="56" y="9" width="48" height="81" rx="2" fill="#0B1B3A"></rect><circle cx="80" cy="29" r="9" fill="#FFC62E"></circle><rect x="64" y="46" width="32" height="5" rx="2.5" fill="#FFC62E"></rect><rect x="64" y="58" width="32" height="3" rx="1.5" fill="#C9D0E0"></rect><rect x="68" y="65" width="24" height="3" rx="1.5" fill="#C9D0E0"></rect><rect x="64" y="76" width="32" height="6" rx="3" fill="#FFFFFF" opacity="0.9"></rect></svg></div>
+<h3 class="display" style="margin:0;font-size:20px">Bunting</h3>
+<div style="color:var(--muted);font-size:14px;margin-bottom:8px">Material tarpaulin + PVC</div>
+<div class="svc"><span>2x5 sqft</span><b>RM30</b></div>
+<div style="color:var(--muted);font-size:14px;margin-top:12px">Untuk saiz custom, sila chat. Order lebih awal: selewatnya 1 hari awal, sebelum jam 11 pagi.</div>
+<button type="button" class="pick" onClick="{{ bunting.toggle }}">{{ bunting.btnText }}</button>
+<sc-if value="{{ bunting.open }}" hint-placeholder-val="{{ false }}">
+<div class="calc" style="border-top:1px solid var(--line);margin-top:4px">
+<sc-for list="{{ bunting.rows }}" as="row" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid #F0EEE6">
+<div style="min-width:120px;display:flex;align-items:center;gap:12px">
+
+<div>
+<label for="{{ row.id }}" style="display:block;font-weight:600;font-size:17px;line-height:1.3">{{ row.label }}</label>
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><sc-if value="{{ row.hasWas }}" hint-placeholder-val="{{ true }}"><s style="font-size:15px;color:#6B7590">{{ row.was }}</s></sc-if><span class="display" style="font-size:15px;color:var(--ink);letter-spacing:0;font-weight:700">{{ row.sub }}</span><sc-if value="{{ row.hasWas }}" hint-placeholder-val="{{ true }}"><span style="background:var(--amber);color:var(--ink);font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px">Promosi</span></sc-if></div>
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:6px">
+<button type="button" aria-label="Kurang" onClick="{{ row.dec }}" style="width:44px;height:44px;border-radius:50%;border:1px solid #D6D3C8;background:#FFFFFF;color:var(--ink);font-size:22px;font-weight:600">−</button>
+<input id="{{ row.id }}" type="text" inputmode="numeric" pattern="[0-9]*" value="{{ row.val }}" onChange="{{ row.change }}" style="width:64px;height:44px;box-sizing:border-box;text-align:center;font-size:17px;font-weight:600;font-family:inherit;color:var(--ink);border:1px solid #D6D3C8;border-radius:12px;background:#FAF9F5">
+<button type="button" aria-label="Tambah" onClick="{{ row.inc }}" style="width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#FFFFFF;font-size:22px;font-weight:600">+</button>
+</div>
+</div>
+</sc-for>
+
+<div class="total" style="background:var(--ink);color:#FFFFFF;padding:16px 18px;border-radius:14px;margin:12px 0 10px">
+<div aria-live="polite" class="display" style="font-size:32px;line-height:1.1;color:var(--amber)">{{ bunting.totalText }}</div>
+<button type="button" class="btn" disabled="{{ bunting.empty }}" onClick="{{ bunting.add }}" style="padding:12px 20px;font-size:16px">{{ bunting.addText }}</button>
+</div>
+</div>
+</sc-if>
+</div>
+
+<div style="background:#FFFFFF;border:1px solid var(--line);border-radius:20px;padding:24px 24px 14px">
+<div class="ph"><svg width="160" height="104" viewBox="0 0 160 104" aria-hidden="true"><path d="M30 80Q70 30 110 70T140 40" fill="none" stroke="#B7BCC8" stroke-width="2" stroke-dasharray="5 5"></path><circle cx="30" cy="80" r="6" fill="#0B1B3A"></circle><path d="M140 12a14 14 0 0 0-14 14c0 10 14 26 14 26s14-16 14-26a14 14 0 0 0-14-14z" fill="#FFC62E"></path><circle cx="140" cy="26" r="5" fill="#0B1B3A"></circle></svg></div>
+<h3 class="display" style="margin:0;font-size:20px">Caj delivery</h3>
+<div style="color:var(--muted);font-size:14px;margin-bottom:8px">Self pickup di UCA1 pun boleh</div>
+<div class="svc"><span>UCA1</span><b>RM1</b></div>
+<div class="svc"><span>UA1</span><b>RM4</b></div>
+<div class="svc"><span>UA2 dan UMS</span><b>RM7</b></div>
+<button type="button" class="pick" onClick="{{ delivery.toggle }}">{{ delivery.btnText }}</button>
+<sc-if value="{{ delivery.open }}" hint-placeholder-val="{{ false }}">
+<div class="calc" style="border-top:1px solid var(--line);margin-top:4px">
+<sc-for list="{{ delivery.rows }}" as="row" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid #F0EEE6">
+<div style="min-width:120px;display:flex;align-items:center;gap:12px">
+
+<div>
+<label for="{{ row.id }}" style="display:block;font-weight:600;font-size:17px;line-height:1.3">{{ row.label }}</label>
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><sc-if value="{{ row.hasWas }}" hint-placeholder-val="{{ true }}"><s style="font-size:15px;color:#6B7590">{{ row.was }}</s></sc-if><span class="display" style="font-size:15px;color:var(--ink);letter-spacing:0;font-weight:700">{{ row.sub }}</span><sc-if value="{{ row.hasWas }}" hint-placeholder-val="{{ true }}"><span style="background:var(--amber);color:var(--ink);font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px">Promosi</span></sc-if></div>
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:6px">
+<button type="button" aria-label="Kurang" onClick="{{ row.dec }}" style="width:44px;height:44px;border-radius:50%;border:1px solid #D6D3C8;background:#FFFFFF;color:var(--ink);font-size:22px;font-weight:600">−</button>
+<input id="{{ row.id }}" type="text" inputmode="numeric" pattern="[0-9]*" value="{{ row.val }}" onChange="{{ row.change }}" style="width:64px;height:44px;box-sizing:border-box;text-align:center;font-size:17px;font-weight:600;font-family:inherit;color:var(--ink);border:1px solid #D6D3C8;border-radius:12px;background:#FAF9F5">
+<button type="button" aria-label="Tambah" onClick="{{ row.inc }}" style="width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#FFFFFF;font-size:22px;font-weight:600">+</button>
+</div>
+</div>
+</sc-for>
+
+<div class="total" style="background:var(--ink);color:#FFFFFF;padding:16px 18px;border-radius:14px;margin:12px 0 10px">
+<div aria-live="polite" class="display" style="font-size:32px;line-height:1.1;color:var(--amber)">{{ delivery.totalText }}</div>
+<button type="button" class="btn" disabled="{{ delivery.empty }}" onClick="{{ delivery.add }}" style="padding:12px 20px;font-size:16px">{{ delivery.addText }}</button>
+</div>
+</div>
+</sc-if>
+</div>
+
+<div style="background:#FFFFFF;border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px;align-items:flex-start">
+<div class="ph" style="align-self:stretch;margin-bottom:0"><svg width="160" height="104" viewBox="0 0 160 104" aria-hidden="true"><rect x="24" y="12" width="112" height="80" rx="6" fill="#fff" stroke="#C9CDD6"></rect><circle cx="36" cy="23" r="2.5" fill="#E5887A"></circle><circle cx="45" cy="23" r="2.5" fill="#F2C94C"></circle><circle cx="54" cy="23" r="2.5" fill="#6FCF97"></circle><rect x="36" y="36" width="46" height="42" rx="3" fill="#FFC62E"></rect><circle cx="108" cy="50" r="14" fill="#0B1B3A"></circle><rect x="92" y="70" width="32" height="6" rx="3" fill="#B7BCC8"></rect></svg></div>
+<h3 class="display" style="margin:0;font-size:20px">Design dan editing</h3>
+<div style="color:var(--muted);font-size:16px">Harga custom. Chat dengan kami.</div>
+<a class="btn" href="https://wa.me/60134698137" style="padding:12px 24px;font-size:16px">Chat di WhatsApp</a>
+</div>
+
+</div>
+</div>
+</section>
+
+<sc-if value="{{ hasCart }}" hint-placeholder-val="{{ true }}">
+<section id="cart">
+<div style="max-width:720px;margin:0 auto;padding:0 24px clamp(64px,10vw,120px);display:flex;flex-direction:column;gap:20px">
+<h2 class="display h2">Cart anda</h2>
+<div class="calc">
+<div style="background:#FFFFFF;border:1px solid var(--line);border-radius:20px;overflow:hidden">
+<div style="padding:4px 20px">
+<sc-for list="{{ cartItems }}" as="c" hint-placeholder-count="2">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid #F0EEE6">
+<div style="min-width:0;display:flex;flex-direction:column;gap:4px;align-items:flex-start">
+<div style="font-weight:600;font-size:17px">{{ c.name }}</div>
+<div style="color:var(--muted);font-size:14px;white-space:pre-line">{{ c.detail }}</div>
+<button type="button" onClick="{{ c.remove }}" style="height:44px;padding:0 4px;border:0;background:none;color:var(--muted);font-size:15px;font-weight:600;text-decoration:underline">Buang</button>
+</div>
+<b class="display" style="font-size:18px;white-space:nowrap">{{ c.price }}</b>
+</div>
+</sc-for>
+</div>
+<div class="total" style="background:var(--ink);color:#FFFFFF;padding:20px 24px">
+<div style="min-width:0">
+<div style="display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap"><div aria-live="polite" class="display" style="font-size:clamp(34px,7vw,42px);line-height:1.1;color:var(--amber)">{{ cartTotalText }}</div><div style="color:#C9D0E0;font-size:13px;line-height:1.35;max-width:230px">(Anggaran sahaja. Jumlah sebenar disahkan selepas fail disemak.)</div></div>
+</div>
+<a class="btn" href="{{ cartLink }}">Order di WhatsApp</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+</sc-if>
+
+<section>
+<div style="max-width:1120px;margin:0 auto;padding:0 24px clamp(64px,10vw,120px);display:flex;flex-direction:column;gap:40px">
+<h2 class="display h2">Cara order</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:40px">
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="display" style="font-size:40px;color:#F2A900;line-height:1">01</div>
+<div style="font-weight:600;font-size:20px">Hantar fail</div>
+<div style="color:var(--muted);font-size:16px">WhatsApp fail PDF atau Word. Nyatakan hitam putih atau warna.</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="display" style="font-size:40px;color:#F2A900;line-height:1">02</div>
+<div style="font-weight:600;font-size:20px">Kami semak dan cetak</div>
+<div style="color:var(--muted);font-size:16px">Anda terima jumlah harga dan masa siap.</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="display" style="font-size:40px;color:#F2A900;line-height:1">03</div>
+<div style="font-weight:600;font-size:20px">Bayar</div>
+<div style="color:var(--muted);font-size:16px">Boleh bayar guna QR atau cash.</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="display" style="font-size:40px;color:#F2A900;line-height:1">04</div>
+<div style="font-weight:600;font-size:20px">Ambil sendiri atau delivery</div>
+<div style="color:var(--muted);font-size:16px">Self pickup di UCA1, atau delivery ke tempat anda. Caj mengikut kawasan.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="background:var(--ink);color:#FFFFFF">
+<div style="max-width:1120px;margin:0 auto;padding:clamp(64px,10vw,104px) 24px;display:flex;flex-direction:column;gap:28px;align-items:flex-start">
+<h2 class="display h2">Hubungi kami</h2>
+<div style="color:#C9D0E0;font-size:17px;display:flex;flex-direction:column;gap:16px">
+<div><strong style="color:#FFFFFF;font-weight:600">Lokasi</strong><br>UCA1</div>
+<div><strong style="color:#FFFFFF;font-weight:600">Waktu operasi</strong><br>8.30 pagi - 12 tengah malam</div>
+<div><strong style="color:#FFFFFF;font-weight:600">Penghantaran</strong><br>UCA1 UA1 UA2 UMS dan sekitarnya</div>
+<div><strong style="color:#FFFFFF;font-weight:600">WhatsApp</strong><br>013-469 8137</div>
+</div>
+<a class="btn" href="https://wa.me/60134698137?text=Hi%20Uni%20PrintLab%20UCA1%2C%20saya%20mau%20print.">WhatsApp Fail Sekarang</a>
+</div>
+</section>
+
+<footer style="background:#08142B;color:#AEB8CE;font-size:14px">
+<div style="max-width:1120px;margin:0 auto;padding:24px">Uni PrintLab UCA1 · 013-469 8137</div>
+</footer>
+
+<sc-if value="{{ hasCart }}" hint-placeholder-val="{{ true }}"><a class="cartpill" href="#cart">Cart ({{ cartCount }}) · {{ cartTotalText }}</a></sc-if>
+
+<a class="fab" href="https://wa.me/60134698137?text=Hi%20Uni%20PrintLab%20UCA1%2C%20saya%20mau%20print." aria-label="WhatsApp kami"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="#fff"></path><path d="M9 8.5c0 3 3 6 6 6l1.5-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z" fill="#0F7B3F"></path></svg>WhatsApp</a>
+
+</div>
+</template>
+<script>
+
+class DCLogic {
+constructor() { this.state = {}; }
+setState(p) { this.state = Object.assign({}, this.state, p); render(); }
+}
+class Component extends DCLogic {
+renderVals() {
+const SV = {
+doc: { title: 'Dokumen', items: [
+{ key: 'copies', label: 'Salinan (set)', sub: 'Berapa set anda perlukan', init: '1', min: 1 },
+{ key: 'bw', label: 'Hitam putih', sen: 20 },
+{ key: 'col', label: 'Berwarna', sen: 50 }] },
+sijil: { title: 'Sijil', items: [{ key: 'sijil', label: 'Sijil colour, glossy 135gsm', sub: 'RM2.00/keping', sen: 200 }] },
+gambar: { title: 'Gambar', items: [{ key: 'a4', label: 'Saiz A4', sub: 'RM5.00', sen: 500 }, { key: 'r4', label: 'Saiz 4R', sub: 'RM1.50', sen: 150 }, { key: 'pass', label: 'Gambar passport (4 keping)', sub: 'RM5', sen: 500 }] },
+banner: { title: 'Banner', items: [{ key: 'b36', label: '3x6 ft', sub: 'RM41', sen: 4100 }, { key: 'b46', label: '4x6 ft', sub: 'RM55', sen: 5500 }, { key: 'b48', label: '4x8 ft', sub: 'RM73', sen: 7300 }, { key: 'b510', label: '5x10 ft', sub: 'RM115', sen: 11500 }] },
+bunting: { title: 'Bunting', items: [{ key: 'bun', label: 'Bunting 2x5 sqft', sub: 'RM30', sen: 3000 }] },
+delivery: { title: 'Caj delivery', items: [{ key: 'dUca', label: 'UCA1', sub: 'RM1', sen: 100 }, { key: 'dUa1', label: 'UA1', sub: 'RM4', sen: 400 }, { key: 'dUa2', label: 'UA2 dan UMS', sub: 'RM7', sen: 700 }] }
+};
+const ORDER = ['doc', 'sijil', 'gambar', 'banner', 'bunting', 'delivery'];
+const rm = new Intl.NumberFormat('ms-MY', { style: 'currency', currency: 'MYR' });
+const sen = (n) => rm.format(n / 100);
+const toNum = (v) => Math.min(Math.max(Number.parseInt(v, 10) || 0, 0), 99999);
+const read = (it) => this.state?.[it.key] ?? it.init ?? '0';
+const min = (it) => it.min ?? 0;
+const finish = this.state?.finish ?? 'staple';
+const cart = this.state?.cart ?? {};
+const build = (k) => {
+const cur = SV[k];
+const rows = cur.items.map((it) => ({
+id: 'in-' + it.key,
+label: it.label,
+sub: it.sub ?? `${it.sen}sen/helai`,
+was: it.was ? `${it.was}sen` : '',
+hasWas: Boolean(it.was),
+hasIcon: k === 'doc',
+isBw: it.key === 'bw',
+isCol: it.key === 'col',
+isCopies: it.key === 'copies',
+isTape: it.key === 'tape',
+val: read(it),
+change: (e) => this.setState({ [it.key]: e.target.value.replace(/\D/g, '').slice(0, 5) }),
+inc: () => this.setState({ [it.key]: String(toNum(read(it)) + 1) }),
+dec: () => this.setState({ [it.key]: String(Math.max(min(it), toNum(read(it)) - 1)) })
+}));
+const q = cur.items.map((it) => Math.max(min(it), toNum(read(it))));
+let total = 0;
+let lines = [];
+if (k === 'doc') {
+const [copies, bw, col] = q;
+total = (bw * 20 + col * 50) * copies + (finish === 'tape' ? 30 * copies : 0);
+lines = [`Hitam putih: ${bw} muka`, `Warna: ${col} muka`, `Salinan: ${copies} set`];
+lines.push(finish === 'tape' ? `Finishing: Pita hitam (${copies} set)` : 'Finishing: Staple sudut');
+} else {
+cur.items.forEach((it, n) => { total += q[n] * it.sen; if (q[n] > 0) lines.push(`${it.label}: ${q[n]}`); });
+}
+const open = Boolean(this.state?.['o_' + k]);
+return {
+open,
+btnText: open ? 'Tutup kalkulator' : 'Kira harga',
+toggle: () => this.setState({ ['o_' + k]: !open }),
+isStaple: finish === 'staple',
+isTape: finish === 'tape',
+pickStaple: () => this.setState({ finish: 'staple' }),
+pickTape: () => this.setState({ finish: 'tape' }),
+rows,
+totalText: sen(total),
+empty: total <= 0,
+addText: cart[k] ? 'Kemas kini cart' : 'Tambah ke cart',
+add: () => this.setState({ cart: { ...cart, [k]: { name: cur.title, lines, total } } })
+};
+};
+const keys = ORDER.filter((k) => cart[k]);
+let grand = 0;
+let msg = 'Hi Uni PrintLab UCA1, saya mau order:';
+keys.forEach((k) => { grand += cart[k].total; msg += `\n\n${cart[k].name}\n${cart[k].lines.join('\n')}\nAnggaran: ${sen(cart[k].total)}`; });
+msg += `\n\nJumlah anggaran: ${sen(grand)}`;
+return {
+doc: build('doc'),
+sijil: build('sijil'),
+gambar: build('gambar'),
+banner: build('banner'),
+bunting: build('bunting'),
+delivery: build('delivery'),
+hasCart: keys.length > 0,
+cartCount: keys.length,
+cartTotalText: sen(grand),
+cartLink: `https://wa.me/60134698137?text=${encodeURIComponent(msg)}`,
+cartItems: keys.map((k) => ({
+name: cart[k].name,
+detail: cart[k].lines.join('\n'),
+price: sen(cart[k].total),
+remove: () => { const next = { ...cart }; delete next[k]; this.setState({ cart: next }); }
+}))
+};
+}
+}
+
+const tpl = document.getElementById('tpl').content;
+const root = document.getElementById('app');
+const app = new Component();
+const ids = new Map();
+const tid = (n) => { if (!ids.has(n)) ids.set(n, ids.size); return ids.get(n); };
+const get = (expr, scope) => String(expr).trim().split('.').reduce((o, k) => (o == null ? undefined : o[k]), scope);
+const HOLE = /\{\{\s*([\w.]+)\s*\}\}/g;
+const whole = (v) => { const m = /^\s*\{\{\s*([\w.]+)\s*\}\}\s*$/.exec(v); return m ? m[1] : null; };
+const interp = (str, scope) => str.replace(HOLE, (_, e) => { const v = get(e, scope); return v == null || v === false ? '' : String(v); });
+function kids(node, scope, out) { node.childNodes.forEach((c) => build(c, scope, out)); }
+function build(node, scope, out) {
+if (node.nodeType === 3) { out.appendChild(document.createTextNode(interp(node.nodeValue, scope))); return; }
+if (node.nodeType !== 1) return;
+const tag = node.localName;
+if (tag === 'sc-if') { if (get(whole(node.getAttribute('value')), scope)) kids(node, scope, out); return; }
+if (tag === 'sc-for') {
+const list = get(whole(node.getAttribute('list')), scope) || [];
+const as = node.getAttribute('as');
+list.forEach((item, i) => kids(node, Object.assign(Object.create(scope), { [as]: item, __p: scope.__p + '/' + i }), out));
+return;
+}
+const el = document.importNode(node, false);
+for (const a of Array.from(node.attributes)) {
+const n = a.name;
+if (n.indexOf('hint-placeholder') === 0) { el.removeAttribute(n); continue; }
+if (a.value.indexOf('{{') < 0) continue;
+el.removeAttribute(n);
+const w = whole(a.value);
+if (n.indexOf('on') === 0) {
+const fn = w && get(w, scope);
+const type = n === 'onchange' && el.type !== 'radio' && el.type !== 'checkbox' ? 'input' : n.slice(2);
+if (fn) el.addEventListener(type, fn);
+} else if (n === 'checked' || n === 'disabled') {
+const v = Boolean(w && get(w, scope));
+if (v) el.setAttribute(n, '');
+el[n] = v;
+} else {
+el.setAttribute(n, interp(a.value, scope));
+}
+}
+if (el.tagName === 'INPUT' || el.tagName === 'BUTTON') el.dataset.k = tid(node) + scope.__p;
+kids(node, scope, el);
+out.appendChild(el);
+}
+function render() {
+const a = document.activeElement;
+const key = a && a.dataset ? a.dataset.k : null;
+const pos = key && a.selectionStart != null ? [a.selectionStart, a.selectionEnd] : null;
+const y = window.scrollY;
+const scope = Object.assign(Object.create(app.renderVals()), { __p: '' });
+const frag = document.createDocumentFragment();
+tpl.childNodes.forEach((c) => build(c, scope, frag));
+root.replaceChildren(frag);
+window.scrollTo({ top: y, behavior: 'instant' });
+if (key) {
+const n = root.querySelector('[data-k="' + key + '"]');
+if (n) {
+n.focus({ preventScroll: true });
+if (pos) { try { n.setSelectionRange(pos[0], pos[1]); } catch (e) { /* not a text input */ } }
+}
+}
+}
+render();
+</script>
+</body>
+</html>
